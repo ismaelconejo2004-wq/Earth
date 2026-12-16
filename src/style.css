@@ -1,0 +1,119 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #14161c;
+  color: #e8e6e1;
+}
+
+header { padding: 12px 20px; border-bottom: 1px solid #2a2d36; }
+h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+h1 span { font-size: 13px; font-weight: 400; color: #8a8f9c; margin-left: 8px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #8a8f9c; margin: 18px 0 8px; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  padding: 20px;
+  align-items: start;
+}
+
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+/* ---------- Tablero ---------- */
+
+#board {
+  display: grid;
+  gap: 6px;
+  aspect-ratio: 10 / 6;
+  width: 100%;
+  background: #1d2028;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.tile {
+  position: relative;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--region) 28%, #1d2028);
+  border: 2px solid color-mix(in srgb, var(--region) 70%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  transition: transform .15s;
+}
+
+.tile .num { position: absolute; top: 3px; left: 5px; font-size: 11px; color: #ffffffb0; }
+.tile .icon { position: absolute; top: 2px; right: 4px; font-size: 14px; }
+
+.tile-start, .tile-goal { border-width: 3px; border-color: #fff; }
+.tile-goal { background: color-mix(in srgb, var(--region) 55%, #1d2028); }
+
+.tile.step { animation: step .3s ease-out; }
+@keyframes step { 50% { transform: scale(1.08); } }
+
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.token {
+  width: clamp(18px, 2.6vw, 30px);
+  height: clamp(18px, 2.6vw, 30px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(10px, 1.4vw, 16px);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px #0008;
+}
+.token.active { outline: 3px solid #ffd166; outline-offset: 1px; animation: bob 1s infinite; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+/* ---------- Panel ---------- */
+
+#panel { background: #1d2028; border-radius: 12px; padding: 16px; }
+
+#turn-box { text-align: center; }
+#turn-label { font-weight: 600; margin-bottom: 8px; }
+
+#die {
+  width: 64px; height: 64px;
+  margin: 0 auto 10px;
+  background: #fff; color: #14161c;
+  border-radius: 12px;
+  font-size: 34px; font-weight: 700;
+  display: grid; place-items: center;
+}
+#die.roll { animation: roll .35s ease-out; }
+@keyframes roll { 0% { transform: rotate(-200deg) scale(.6); } 100% { transform: none; } }
+
+button {
+  background: #ffd166; color: #14161c;
+  border: 0; border-radius: 8px;
+  padding: 10px 18px; font-size: 15px; font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { opacity: .4; cursor: default; }
+button.secondary { background: #2a2d36; color: #e8e6e1; margin-top: 14px; width: 100%; }
+
+.auto { display: block; margin-top: 8px; font-size: 13px; color: #8a8f9c; }
+
+#players { list-style: none; padding: 0; margin: 0; }
+#players li { display: flex; gap: 10px; padding: 8px; border-radius: 8px; }
+#players li.active { background: #2a2d36; }
+.chip { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 2px solid #fff; }
+.info { flex: 1; font-size: 14px; }
+.info small { color: #8a8f9c; }
+.hp { height: 6px; background: #2a2d36; border-radius: 3px; margin: 4px 0; overflow: hidden; }
+.hp div { height: 100%; background: #06d6a0; transition: width .3s; }
+
+#log { font-size: 13px; padding-left: 18px; max-height: 240px; overflow-y: auto; margin: 0; color: #c9c6bf; }
+#log li { margin-bottom: 4px; }

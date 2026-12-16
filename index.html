@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth · Prototipo del tablero</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Earth <span>prototipo 0.1 · tablero y fichas</span></h1>
+  </header>
+
+  <main>
+    <section id="board-wrap">
+      <div id="board"></div>
+    </section>
+
+    <aside id="panel">
+      <div id="turn-box">
+        <div id="turn-label">Turno de…</div>
+        <div id="die" aria-live="polite">–</div>
+        <button id="roll-btn">Tirar dado</button>
+        <label class="auto"><input type="checkbox" id="auto-bots" checked> Bots juegan solos</label>
+      </div>
+
+      <h2>Custodios</h2>
+      <ul id="players"></ul>
+
+      <h2>Registro</h2>
+      <ol id="log"></ol>
+
+      <button id="reset-btn" class="secondary">Reiniciar partida</button>
+    </aside>
+  </main>
+
+  <script src="src/board.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
